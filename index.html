@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Graduation Invitation | Tâm Thi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f0e7;
+    color: #18334b;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+}
+
+/* ================= COVER ================= */
+
+.cover {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #10283f, #294d65);
+    color: #f7e9c9;
+}
+
+.cover-content {
+    border: 1px solid #d8bc82;
+    padding: 65px 30px;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+}
+
+.cover-content::before,
+.cover-content::after {
+    content: "✦";
+    position: absolute;
+    color: #d8bc82;
+    font-size: 25px;
+}
+
+.cover-content::before {
+    top: 15px;
+    left: 18px;
+}
+
+.cover-content::after {
+    bottom: 15px;
+    right: 18px;
+}
+
+.cover small {
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 68px);
+    font-weight: 400;
+    margin: 30px 0;
+}
+
+.cover p {
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+button {
+    background: #d9bd83;
+    color: #173149;
+    border: none;
+    padding: 15px 30px;
+    margin-top: 25px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* ================= INVITATION ================= */
+
+.invitation {
+    display: none;
+    padding: 55px 18px;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    max-width: 650px;
+    margin: auto;
+    padding: 55px 30px;
+    background: #fffdf8;
+    border: 1px solid #d8bd88;
+    box-shadow: 0 15px 45px #26394b18;
+    position: relative;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #e8dcc2;
+    pointer-events: none;
+}
+
+.cap {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: #a48751;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 52px);
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.line {
+    width: 65px;
+    height: 1px;
+    background: #c6a66c;
+    margin: 28px auto;
+}
+
+.message {
+    font-size: 13px;
+    line-height: 2;
+    color: #66717b;
+    margin: 25px auto;
+    max-width: 440px;
+}
+
+/* ================= INVITATION ANIMATION ================= */
+
+.invite-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 5vw, 32px);
+    font-style: italic;
+    color: #b18b4d;
+    line-height: 1.7;
+    margin: 35px 0;
+
+    opacity: 0;
+    animation: invitationReveal 1.6s ease forwards;
+    animation-delay: .5s;
+}
+
+@keyframes invitationReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+        letter-spacing: 2px;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0;
+    }
+}
+
+/* ================= GRADUATE NAME ================= */
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    color: #b18b4d;
+    margin: 22px 0;
+    letter-spacing: 4px;
+}
+
+/* ================= EVENT DETAILS ================= */
+
+.details {
+    margin: 30px 0;
+    line-height: 2;
+    font-size: 13px;
+    color: #536474;
+}
+
+.details strong {
+    color: #a48751;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.details .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: #18334b;
+}
+
+/* ================= BUTTONS ================= */
+
+.action-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #d9bd83;
+    color: #173149;
+    border: none;
+    padding: 15px 25px;
+    margin: 10px 5px;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.action-button:hover {
+    background: #18334b;
+    color: #fffdf8;
+    transform: translateY(-3px);
+}
+
+/* ================= CONTACT ================= */
+
+.contact {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e8dcc2;
+}
+
+.contact h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    font-size: 12px;
+    line-height: 2.2;
+    color: #66717b;
+    margin: 12px 0;
+}
+
+.contact a {
+    color: #a48751;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    margin-top: 35px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #a48751;
+    line-height: 1.8;
+}
+
+.heart {
+    color: #bd8d69;
+    font-size: 20px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:480px) {
+    .card {
+        padding: 45px 20px;
+    }
+
+    .name {
+        font-size: 32px;
+    }
+
+    .cover-content {
+        padding: 55px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= COVER PAGE ================= -->
+
+<section class="cover" id="cover">
+
+    <div class="cover-content">
+
+        <small>A SPECIAL DAY · A NEW JOURNEY</small>
+
+        <h1>
+            Graduation<br>
+            Ceremony
+        </h1>
+
+        <p>CLASS OF 2026</p>
+
+        <button onclick="openInvitation()">
+            OPEN INVITATION ✦
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INVITATION PAGE ================= -->
+
+<section class="invitation" id="invitation">
+
+    <div class="card">
+
+        <div class="cap">🎓</div>
+
+        <p class="subtitle">
+            YOU ARE CORDIALLY INVITED TO
+        </p>
+
+        <h2>My Graduation</h2>
+
+        <div class="line"></div>
+
+
+        <!-- GREETING -->
+
+        <p class="message">
+
+            Sau những năm tháng học tập, nỗ lực và trưởng thành,
+            một hành trình mới đang chờ đón phía trước.
+
+            <br><br>
+
+            Một dấu mốc đáng nhớ sẽ trở nên trọn vẹn hơn
+            khi có sự hiện diện của những người thân yêu.
+
+        </p>
+
+
+        <!-- PERSONAL INVITATION -->
+
+        <div class="invite-text">
+
+            Tâm Thi thân mời<br>
+            <strong>Ngọc Như</strong>
+
+        </div>
+
+        <div class="line"></div>
+
+
+        <!-- GRADUATE NAME -->
+
+        <div class="name">
+            TÂM THI
+        </div>
+
+        <p class="subtitle">
+            GRADUATION CEREMONY · CLASS OF 2026
+        </p>
+
+        <div class="line"></div>
+
+
+        <!-- DATE AND TIME -->
+
+        <div class="details">
+
+            <strong>DATE</strong>
+
+            <br>
+
+            <div class="value">
+                CHỦ NHẬT
+                <br>
+                13 · 12 · 2026
+            </div>
+
+            <br><br>
+
+            <strong>TIME</strong>
+
+            <br>
+
+            <div class="value">
+                11:00 – 13:00
+            </div>
+
+            <br><br>
+
+
+            <!-- LOCATION -->
+
+            <strong>VENUE</strong>
+
+            <br>
+
+            <div class="value">
+                Giảng đường I
+            </div>
+
+            Trường Đại học Khoa học Tự nhiên
+
+            <br>
+
+            227 Nguyễn Văn Cừ, Quận 5,
+            <br>
+            TP. Hồ Chí Minh
+
+        </div>
+
+
+        <!-- GOOGLE MAPS -->
+
+        <a
+            class="action-button"
+            href="https://www.google.com/maps/search/?api=1&query=Truong+Dai+hoc+Khoa+hoc+Tu+nhien+227+Nguyen+Van+Cu+TPHCM"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            VIEW LOCATION ↗
+
+        </a>
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact">
+
+            <h3>Thông tin hỗ trợ</h3>
+
+            <p>
+
+                <strong>Trọng Phúc</strong>
+
+                <br>
+
+                <a href="tel:0795646884">
+                    0795 646 884
+                </a>
+
+            </p>
+
+            <p>
+
+                <strong>Dương Thảo</strong>
+
+                <br>
+
+                <a href="tel:0779705536">
+                    0779 705 536
+                </a>
+
+            </p>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <p class="footer">
+
+            Your presence would make<br>
+            this day even more special.
+
+            <br><br>
+
+            Thank you for being part of my journey.
+
+            <br>
+
+            <span class="heart">♡</span>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function openInvitation() {
+
+    document.getElementById("cover").style.display = "none";
+
+    document.getElementById("invitation").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
